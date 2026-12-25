@@ -1,0 +1,24 @@
+name: iOS
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Download source
+        run: |
+          d="https://github.com/ximimoments"
+          e="/katifetch-rust-test/releases/download"
+          f="/Rusttest2/katifetch-rs-1.4.19.5.zip"
+          curl -L -o k.zip "$d$e$f"
+          unzip -q k.zip
+      - name: Build
+        run: |
+          cd katifetch-rs-1.4.19
+          rustup target add aarch64-apple-ios
+          cargo build --release --target aarch64-apple-ios
+          file target/aarch64-apple-ios/release/katifetch
+          cp target/aarch64-apple-ios/release/katifetch ../katifetch-ios-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: katifetch-ios
+          path: katifetch-ios-arm64
